@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
 function Page() {
   return (
     <SiteLayout title="Contact">
-      <div className="space-y-6 font-display text-2xl md:text-4xl">
+      <div className="space-y-6 text-base md:text-lg">
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">Bookings</p>
         <a href={`mailto:${links.email}`} className="block hover:text-primary">{links.email}</a>
         <a href={`tel:${links.phone.replace(/ /g, "")}`} className="block hover:text-primary">{links.phone}</a>

@@ -10,11 +10,11 @@ export const Route = createFileRoute("/media")({
 function Page() {
   return (
     <SiteLayout title="Media">
-      <div className="grid gap-10 md:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 md:grid-cols-3">
         {mixes.map((m) => (
           <div key={m.key} className="space-y-3">
             <img src={m.img} alt={m.title} className="aspect-square w-full object-cover" loading="lazy" />
-            <h2 className="font-display text-xl">{m.title}</h2>
+            <h2 className="text-sm">{m.title}</h2>
             <MixPlayer feed={m.key} />
           </div>
         ))}

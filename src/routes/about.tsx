@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
 function Page() {
   return (
     <SiteLayout title="About">
-      <div className="prose-site max-w-3xl space-y-6 text-lg leading-relaxed">
+      <div className="prose-site max-w-3xl space-y-6 text-sm leading-loose">
         <p><strong>Kid Buttons</strong> (Uszy Duszy) is a DJ, musical researcher and traveller based in Lublin, Poland.</p>
         <p>He is one of the <strong><em>Estropical</em></strong> collective and hosts the <strong><em>Mikstejp</em></strong> show on <strong>Radiofonia 100,5 FM</strong>.</p>
         <p>Resident DJ at Kraków&apos;s <strong><em>Strefa 22</em></strong>, Dublin&apos;s <strong><em>Bleu Note</em></strong>, Poznań&apos;s <strong><em>Meskalina</em></strong> and Lublin&apos;s <strong><em>Święty Spokój</em></strong>.</p>

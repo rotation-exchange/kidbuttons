@@ -16,7 +16,7 @@ function Page() {
             <img src={m.img} alt={m.title} className="aspect-square w-full object-cover" loading="lazy" />
             <div className="space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{fmtDate(m.date)}</p>
-              <h2 className="font-display text-2xl">New mix: {m.title}</h2>
+              <h2 className="text-base font-semibold">New mix: {m.title}</h2>
               <p className="text-muted-foreground">Recorded at {m.venue}. {m.tags.join(" · ")}.</p>
               <a className="nav-link font-mono text-xs uppercase tracking-[0.2em]" href={`https://www.mixcloud.com${m.key}`} target="_blank" rel="noreferrer">Listen →</a>
             </div>

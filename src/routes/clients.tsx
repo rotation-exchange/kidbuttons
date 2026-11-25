@@ -12,7 +12,7 @@ function Page() {
     <SiteLayout title="Clients">
       <ul className="grid gap-px bg-border sm:grid-cols-2 md:grid-cols-3">
         {clients.map((c) => (
-          <li key={c} className="bg-background p-8 font-display text-xl">{c}</li>
+          <li key={c} className="bg-background p-8 text-sm">{c}</li>
         ))}
       </ul>
     </SiteLayout>

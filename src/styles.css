@@ -30,9 +30,9 @@
  */
 
 @theme inline {
-  --font-display: "Bebas Neue", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
-  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-display: "Source Code Pro", monospace;
+  --font-mono: "Source Code Pro", monospace;
+  --font-sans: "Source Code Pro", monospace;
   --color-overlay: var(--overlay);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -78,26 +78,26 @@
 
 :root {
   --radius: 0;
-  --background: oklch(0.13 0 0);
-  --foreground: oklch(0.96 0.01 85);
-  --card: oklch(0.17 0 0);
-  --card-foreground: oklch(0.96 0.01 85);
-  --popover: oklch(0.17 0 0);
-  --popover-foreground: oklch(0.96 0.01 85);
-  --primary: oklch(0.78 0.16 65);
-  --primary-foreground: oklch(0.13 0 0);
-  --secondary: oklch(0.22 0 0);
-  --secondary-foreground: oklch(0.96 0.01 85);
-  --muted: oklch(0.22 0 0);
-  --muted-foreground: oklch(0.65 0.01 85);
-  --accent: oklch(0.22 0 0);
-  --accent-foreground: oklch(0.96 0.01 85);
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.25 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0 0);
+  --primary: oklch(0.68 0.17 50);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.25 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.25 0 0);
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.3 0 0);
-  --input: oklch(0.3 0 0);
-  --ring: oklch(0.78 0.16 65);
-  --overlay: oklch(0 0 0 / 45%);
+  --border: oklch(0.92 0 0);
+  --input: oklch(0.92 0 0);
+  --ring: oklch(0.68 0.17 50);
+  --overlay: oklch(1 0 0 / 15%);
 }
 
 @layer base {
@@ -114,9 +114,9 @@
 @layer components {
   .nav-link { color: var(--muted-foreground); transition: color .2s; }
   .nav-link:hover, .nav-link.active { color: var(--primary); }
-  .btn-outline { border: 1px solid var(--border); padding: .75rem 1.25rem; transition: all .2s; }
+  .btn-outline { border: 1px solid var(--border); padding: .5rem 1rem; font-size: .65rem; transition: all .2s; }
   .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
   .landing h1 { animation: fade-in 1.6s ease both; }
 }
-@keyframes fade-in { from { opacity: 0; letter-spacing: 1em; } to { opacity: 1; } }
-body { font-family: var(--font-sans); }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+body { font-family: var(--font-sans); font-weight: 300; font-size: 14px; }

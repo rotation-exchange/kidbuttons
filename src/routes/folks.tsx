@@ -12,7 +12,7 @@ function Page() {
     <SiteLayout title="Folks">
       <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         {folks.map((f) => (
-          <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer" className="block border border-border p-6 font-display text-xl transition-colors hover:border-primary hover:text-primary">{f.name}</a></li>
+          <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer" className="block border border-border p-6 text-sm transition-colors hover:border-primary hover:text-primary">{f.name}</a></li>
         ))}
       </ul>
     </SiteLayout>

@@ -14,7 +14,7 @@ function Page() {
         {mixes.filter((m) => m.venue !== "Archive" && m.venue !== "Studio mix").map((m) => (
           <li key={m.key} className="grid gap-2 py-5 md:grid-cols-[160px_1fr_1fr] md:items-center">
             <span className="font-mono text-sm text-primary">{fmtDate(m.date)}</span>
-            <span className="font-display text-xl">{m.title}</span>
+            <span className="text-sm">{m.title}</span>
             <span className="text-muted-foreground md:text-right">{m.venue}</span>
           </li>
         ))}

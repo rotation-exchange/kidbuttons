@@ -1,4 +1,4 @@
-import landing from "@/assets/kidbuttons_landing.jpg.asset.json";
+import landing from "@/assets/landing_remix.jpg.asset.json";
 export const LANDING_IMAGE = landing.url;
 export const PROFILE_IMAGE =
   "https://thumbnailer.mixcloud.com/unsafe/600x600/profile/9/5/4/0/4c78-c8eb-4cd7-934d-a895c6c9a00d";
