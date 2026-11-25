@@ -1,0 +1,25 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteLayout } from "@/components/SiteLayout";
+import { meta, links } from "@/lib/site";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({ meta: meta("Contact & bookings — Kid Buttons", "Book Kid Buttons (Uszy Duszy) for your club, festival or radio.") }),
+  component: Page,
+});
+
+function Page() {
+  return (
+    <SiteLayout title="Contact">
+      <div className="space-y-6 font-display text-2xl md:text-4xl">
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">Bookings</p>
+        <a href={`mailto:${links.email}`} className="block hover:text-primary">{links.email}</a>
+        <a href={`tel:${links.phone.replace(/ /g, "")}`} className="block hover:text-primary">{links.phone}</a>
+        <div className="flex flex-wrap gap-4 pt-6 font-mono text-xs uppercase tracking-[0.2em]">
+          <a className="btn-outline" href={links.instagram} target="_blank" rel="noreferrer">Instagram</a>
+          <a className="btn-outline" href={links.facebook} target="_blank" rel="noreferrer">Facebook</a>
+          <a className="btn-outline" href={links.mixcloud} target="_blank" rel="noreferrer">Mixcloud</a>
+        </div>
+      </div>
+    </SiteLayout>
+  );
+}

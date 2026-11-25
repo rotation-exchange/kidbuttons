@@ -1,23 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LANDING_IMAGE, meta } from "@/lib/site";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: meta("Kid Buttons — Uszy Duszy DJ", "Kid Buttons (Uszy Duszy), DJ and musical researcher from Lublin, Poland.") }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Link to="/home" className="landing block min-h-screen bg-cover bg-center" style={{ backgroundImage: `url(${LANDING_IMAGE})` }}>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-overlay text-center">
+        <h1 className="font-display text-5xl tracking-[0.5em] text-foreground md:text-8xl">K I D<br />B U T T O N S</h1>
+        <p className="mt-8 font-mono text-xs uppercase tracking-[0.4em] text-primary">Enter</p>
+      </div>
+    </Link>
   );
 }
