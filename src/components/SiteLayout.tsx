@@ -1,32 +1,37 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { links, mixes } from "@/lib/site";
+import { links } from "@/lib/site";
+import party from "@/assets/party.jpg.asset.json";
+import logo from "@/assets/kidbuttons_logo.png.asset.json";
 
-const nav = [
-  ["/home", "Home"], ["/about", "About"], ["/news", "News"], ["/shows", "Shows"],
-  ["/media", "Media"], ["/clients", "Clients"], ["/folks", "Folks"], ["/contact", "Contact"],
-] as const;
+const navLeft = [["/home", "Home"], ["/about", "About"], ["/news", "News"], ["/shows", "Shows"]] as const;
+const navRight = [["/media", "Media"], ["/clients", "Clients"], ["/folks", "Folks"], ["/contact", "Contact"]] as const;
 
-// Header photos per page (replace with Instagram photos when supplied)
-const headerImages: Record<string, string> = Object.fromEntries(
-  nav.map(([to], i) => [to, mixes[i % mixes.length]!.img.replace("600x600", "1600x1600")]),
-);
+// Each subpage gets its own warm tint taken from the party photo
+const pageBg: Record<string, string> = {
+  "/home": "var(--bg-cream)", "/about": "var(--bg-sand)", "/news": "var(--bg-blush)", "/shows": "var(--bg-amber)",
+  "/media": "var(--bg-stone)", "/clients": "var(--bg-rose)", "/folks": "var(--bg-wood)", "/contact": "var(--bg-linen)",
+};
+
+function NavItem({ to, label }: { to: string; label: string }) {
+  return <Link to={to} className="nav-link" activeProps={{ className: "nav-link active" }}>{label}</Link>;
+}
 
 export function SiteLayout({ title, children }: { title: string; children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const img = headerImages[path] ?? headerImages["/home"];
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-6 pt-16 pb-10">
-        <Link to="/" className="text-lg font-semibold uppercase tracking-[0.6em]">Kid Buttons</Link>
-        <nav className="flex flex-wrap justify-center gap-x-7 gap-y-2 text-[11px] uppercase tracking-[0.25em]">
-          {nav.map(([to, label]) => (
-            <Link key={to} to={to} className="nav-link" activeProps={{ className: "nav-link active" }}>{label}</Link>
-          ))}
+    <div className="min-h-screen text-foreground" style={{ backgroundColor: pageBg[path] ?? "var(--background)" }}>
+      <header className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 pt-12 pb-10">
+        <nav className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.25em]">
+          {navLeft.map(([to, l]) => <NavItem key={to} to={to} label={l} />)}
+          <Link to="/" aria-label="Kid Buttons" className="sticker mx-2 block h-24 w-24 overflow-hidden rounded-full border-4 border-card bg-card">
+            <img src={logo.url} alt="Kid Buttons drawing" className="h-full w-full object-cover" />
+          </Link>
+          {navRight.map(([to, l]) => <NavItem key={to} to={to} label={l} />)}
         </nav>
       </header>
       <div className="mx-auto max-w-5xl px-6">
-        <div className="h-56 w-full bg-cover bg-center grayscale-[30%] md:h-72" style={{ backgroundImage: `url(${img})` }} role="img" aria-label={title} />
+        <div className="h-56 w-full bg-cover bg-center md:h-72" style={{ backgroundImage: `url(${party.url})`, backgroundPosition: "center 55%" }} role="img" aria-label={title} />
       </div>
       <main className="mx-auto max-w-5xl px-6 pt-16 pb-32">
         <h1 className="mb-14 text-center text-xs uppercase tracking-[0.5em] text-muted-foreground">{title}</h1>
@@ -50,8 +55,8 @@ export function MixPlayer({ feed }: { feed: string }) {
     <iframe
       title="Mixcloud player"
       className="w-full"
-      height="60"
-      src={`https://www.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=1&hide_artwork=1&feed=${encodeURIComponent(decodeURIComponent(feed))}`}
+      height="120"
+      src={`https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=${encodeURIComponent(decodeURIComponent(feed))}`}
       allow="autoplay"
     />
   );

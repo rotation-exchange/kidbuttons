@@ -84,7 +84,7 @@
   --card-foreground: oklch(0.25 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0 0);
-  --primary: oklch(0.68 0.17 50);
+  --primary: oklch(0.48 0.15 25);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.25 0 0);
@@ -96,8 +96,16 @@
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.92 0 0);
   --input: oklch(0.92 0 0);
-  --ring: oklch(0.68 0.17 50);
+  --ring: oklch(0.48 0.15 25);
   --overlay: oklch(1 0 0 / 15%);
+  --bg-cream: oklch(0.975 0.015 80);
+  --bg-sand: oklch(0.955 0.025 75);
+  --bg-blush: oklch(0.96 0.02 25);
+  --bg-amber: oklch(0.96 0.035 70);
+  --bg-stone: oklch(0.95 0.008 70);
+  --bg-rose: oklch(0.95 0.025 15);
+  --bg-wood: oklch(0.94 0.03 55);
+  --bg-linen: oklch(0.97 0.01 90);
 }
 
 @layer base {
@@ -116,6 +124,8 @@
   .nav-link:hover, .nav-link.active { color: var(--primary); }
   .btn-outline { border: 1px solid var(--border); padding: .5rem 1rem; font-size: .65rem; transition: all .2s; }
   .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .sticker { box-shadow: 0 6px 18px -6px oklch(0.3 0.05 40 / 45%); transform: rotate(-8deg); transition: transform .3s; }
+  .sticker:hover { transform: rotate(4deg) scale(1.05); }
   .landing h1 { animation: fade-in 1.6s ease both; }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
