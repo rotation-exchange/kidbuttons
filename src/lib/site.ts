@@ -7,7 +7,7 @@ export const links = {
   mixcloud: "https://www.mixcloud.com/kidbuttons/",
   mixcloudLive: "https://www.mixcloud.com/kidbuttonslive/",
   soundcloud: "https://soundcloud.com/kidbuttons",
-  facebook: "https://facebook.com/UszyDuszy/",
+  facebook: "https://facebook.com/uszyduszy",
   instagram: "https://www.instagram.com/kidbuttonsuszyduszy/",
   email: "kidbutttons@gmail.com",
   phone: "+48 607 810 324",
@@ -30,7 +30,10 @@ export const mixes: Mix[] = [
 
 export const clients = [
   "Strefa 22 — Kraków (resident)", "Bleu Note — Dublin (resident)", "Meskalina — Poznań (resident)",
-  "Święty Spokój — Lublin (resident)", "Radiofonia 100,5 FM — Mikstejp", "Estropical collective",
+  "Święty Spokój — Lublin (resident)", "Radiofonia 100,5 FM — Mikstejp (2009–2013)", "Jazzpanorama show",
+  "Festival Revolucion — Mexico 2005", "Music and World Festival — Kraków 2009", "Czech Point — Vesin 2010",
+  "7xGospel Festival — Kraków 2010", "Slot Fest — Kraków 2010", "Funk Masters — Prague 2011",
+  "Clubs in London, Madrid, Prague, Lima, Mexico City, Lushoto",
   "U Szewca — No Pressure", "Bałagan — All That Jazz", "The Optimist — Wormup",
   "Africa Day Festival", "Akademia Sztuki Nowoczesnej", "One Love Hip Hop Jam",
 ];
@@ -59,4 +62,18 @@ export const meta = (title: string, description: string) => [
   { property: "og:description", content: description },
   { property: "og:type", content: "website" },
   { name: "twitter:card", content: "summary_large_image" },
+];
+
+export const mission =
+  "All the warmness, coziness of the sound and place are necessary to relax. People desire to relax, reset, let go emotions. Experience and feel the catharsis of the art, of carefully, consciously selected set of sounds, tunes, vibrations and music in order to feel ...good. A job in such a space is about spiritual connectivity. You are in the place and time to deliver this kind of sound goodness. This is DJ's joy and service to the community.";
+
+export const genres = "soul / jazz / funk / disco / reggae / dub / Latin / Afro / Asian / middle east / all-tropical / and a lot more";
+
+export const featured = [
+  "Badboe (Good Groove, DK)", "Daladala Soundz (GER)", "Fisz (PL)", "Macio Moretti (PL)", "Dirty Dubsters (Break Down Rec, IRL)",
+  "DJ a Go Go (NED)", "DJ Goldstar (CZ)", "Hugo Mendez (Sofrito, UK)", "Jayl Funk (Bombastic Jam Rec, GER)", "Johnny Pluse (Break-Down Rec, IRL)",
+  "Kahuna Kawentzman (DE)", "Lion Of Elvira (ESP)", "Minimatic (FR)", "Pedo Konopp (Analog Africa, GER)", "Quantic (COL/UK)",
+  "Rob Swift & Mista Sinista (Ipecac, USA)", "Ross The Boss (Sonic Africa, CZ)", "The Bug + Daddy Freddy + Flowdan (Ninja Tune, UK)",
+  "The Skywalkers (NED)", "Tio Shango (GER)", "Tobias Kirmayer (Tramp Records, GER)", "Waaterproof (Marabout Fonk System, FR)",
+  "Woima Collective (GE)", "Zenit Incopatibile (HU)",
 ];

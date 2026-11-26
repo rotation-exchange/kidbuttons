@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, MixPlayer } from "@/components/SiteLayout";
 import { meta, mixes } from "@/lib/site";
+import mediaPhoto from "@/assets/media_photo.jpg.asset.json";
 
 export const Route = createFileRoute("/media")({
   head: () => ({ meta: meta("Media — Kid Buttons mixes", "Listen to Kid Buttons mixes: jazz, funk, soul, latin, afro and breaks.") }),
@@ -9,15 +10,9 @@ export const Route = createFileRoute("/media")({
 
 function Page() {
   return (
-    <SiteLayout title="Media">
-      <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 md:grid-cols-3">
-        {mixes.map((m) => (
-          <div key={m.key} className="space-y-3">
-            <img src={m.img} alt={m.title} className="aspect-square w-full object-cover" loading="lazy" />
-            <h2 className="text-sm">{m.title}</h2>
-            <MixPlayer feed={m.key} />
-          </div>
-        ))}
+    <SiteLayout title="Media" hero={<div className="h-56 w-full bg-cover bg-center md:h-72" style={{ backgroundImage: `url(${mediaPhoto.url})` }} role="img" aria-label="Kid Buttons" />}>
+      <div className="mx-auto max-w-3xl space-y-8">
+        {mixes.map((m) => <MixPlayer key={m.key} feed={m.key} />)}
       </div>
     </SiteLayout>
   );
