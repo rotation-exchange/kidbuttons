@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
+import heroImg from "@/assets/clients_photo.jpg.asset.json";
 import { meta, clients } from "@/lib/site";
 
 export const Route = createFileRoute("/clients")({
@@ -9,11 +10,9 @@ export const Route = createFileRoute("/clients")({
 
 function Page() {
   return (
-    <SiteLayout title="Clients">
-      <ul className="grid gap-px bg-border sm:grid-cols-2 md:grid-cols-3">
-        {clients.map((c) => (
-          <li key={c} className="bg-background p-8 text-sm">{c}</li>
-        ))}
+    <SiteLayout title="Clients" hero={<div className="h-56 w-full bg-cover bg-center md:h-72" style={{ backgroundImage: `url(${heroImg.url})` }} role="img" aria-label="Kid Buttons" />}>
+      <ul className="mx-auto max-w-2xl space-y-3 text-center text-sm leading-relaxed">
+        {clients.map((c) => <li key={c}>{c}</li>)}
       </ul>
     </SiteLayout>
   );

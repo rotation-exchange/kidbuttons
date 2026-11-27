@@ -29,13 +29,14 @@ export const mixes: Mix[] = [
 ];
 
 export const clients = [
-  "Strefa 22 — Kraków (resident)", "Bleu Note — Dublin (resident)", "Meskalina — Poznań (resident)",
-  "Święty Spokój — Lublin (resident)", "Radiofonia 100,5 FM — Mikstejp (2009–2013)", "Jazzpanorama show",
+  "Strefa 22 — Kraków (resident)", "Meskalina — Poznań (resident)", "Święty Spokój — Lublin (resident)", "Many Kraków clubs (resident until 2012)",
+  "Bleu Note — Dublin (resident DJ)", "Clubs in London, Madrid, Prague, Lima, Mexico City and Lushoto", "Polish clubs since 1999",
+  "Radiofonia 100.5 FM, Kraków — Mikstejp show (2009–2013)", "Jazzpanorama show",
   "Festival Revolucion — Mexico 2005", "Music and World Festival — Kraków 2009", "Czech Point — Vesin 2010",
   "7xGospel Festival — Kraków 2010", "Slot Fest — Kraków 2010", "Funk Masters — Prague 2011",
-  "Clubs in London, Madrid, Prague, Lima, Mexico City, Lushoto",
-  "U Szewca — No Pressure", "Bałagan — All That Jazz", "The Optimist — Wormup",
-  "Africa Day Festival", "Akademia Sztuki Nowoczesnej", "One Love Hip Hop Jam",
+  "Africa Day Festival — Akademia Sztuki Nowoczesnej, Lublin", "U Szewca, Lublin — No Pressure", "Bałagan, Lublin — All That Jazz",
+  "The Optimist, Lublin — Wormup", "One Love Hip Hop Jam — Lublin",
+  "Projects: Uszy Duszy, Vinyl Sombreroz, Sambasim, Moving Cultures, Soulfood, Jazzpanorama, Mikrokru, Estropical, Homenaje del Cajon",
 ];
 
 export const folks = [

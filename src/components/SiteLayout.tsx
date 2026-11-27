@@ -2,7 +2,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { links } from "@/lib/site";
 import party from "@/assets/party.jpg.asset.json";
-import logo from "@/assets/uszyduszy_sticker.jpg.asset.json";
+import logo from "@/assets/uszyduszy_sticker_cut.png.asset.json";
+import tag from "@/assets/kidbuttons_tag.png.asset.json";
 
 const navLeft = [["/home", "Home"], ["/about", "About"], ["/news", "News"], ["/shows", "Shows"]] as const;
 const navRight = [["/media", "Media"], ["/clients", "Clients"], ["/folks", "Folks"], ["/contact", "Contact"]] as const;
@@ -24,8 +25,8 @@ export function SiteLayout({ title, children, hero }: { title: string; children:
       <header className="mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 pt-12 pb-10">
         <nav className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[11px] uppercase tracking-[0.25em]">
           {navLeft.map(([to, l]) => <NavItem key={to} to={to} label={l} />)}
-          <Link to="/" aria-label="Kid Buttons" className="sticker mx-2 block h-24 w-24 overflow-hidden rounded-full border-4 border-card bg-card">
-            <img src={logo.url} alt="Uszy Duszy sticker" className="h-full w-full object-cover" />
+          <Link to="/" aria-label="Kid Buttons" className="sticker mx-2 block h-24 w-24">
+            <img src={logo.url} alt="Uszy Duszy sticker" className="h-full w-full object-contain" />
           </Link>
           {navRight.map(([to, l]) => <NavItem key={to} to={to} label={l} />)}
         </nav>
@@ -36,6 +37,7 @@ export function SiteLayout({ title, children, hero }: { title: string; children:
       <main className="mx-auto max-w-5xl px-6 pt-16 pb-32">
         <h1 className="mb-14 text-center text-xs uppercase tracking-[0.5em] text-muted-foreground">{title}</h1>
         {children}
+        <img src={tag.url} alt="Kid Buttons tag" className="mx-auto mt-32 block h-48 w-auto mix-blend-multiply" />
       </main>
       <footer className="border-t border-border py-12 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
         <div className="flex flex-wrap justify-center gap-6">
@@ -55,8 +57,8 @@ export function MixPlayer({ feed }: { feed: string }) {
     <iframe
       title="Mixcloud player"
       className="block w-full"
-      height="60"
-      src={`https://www.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=1&feed=${encodeURIComponent(decodeURIComponent(feed))}`}
+      height="120"
+      src={`https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=${encodeURIComponent(decodeURIComponent(feed))}`}
       allow="autoplay"
     />
   );

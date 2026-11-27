@@ -124,7 +124,7 @@
   .nav-link:hover, .nav-link.active { color: var(--primary); }
   .btn-outline { border: 1px solid var(--border); padding: .5rem 1rem; font-size: .65rem; transition: all .2s; }
   .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-  .sticker { box-shadow: 0 6px 18px -6px oklch(0.3 0.05 40 / 45%); transform: rotate(-8deg); transition: transform .3s; }
+  .sticker { filter: drop-shadow(0 6px 10px oklch(0.3 0.05 40 / 35%)); transform: rotate(-8deg); transition: transform .3s; }
   .sticker:hover { transform: rotate(4deg) scale(1.05); }
   .landing h1 { animation: fade-in 1.6s ease both; }
 }
