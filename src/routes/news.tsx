@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteLayout, MixPlayer } from "@/components/SiteLayout";
+import { SiteLayout, MixPlayer, MainPhoto } from "@/components/SiteLayout";
 import heroImg from "@/assets/news_photo.jpg.asset.json";
 import { meta, mixes } from "@/lib/site";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/news")({
 
 function Page() {
   return (
-    <SiteLayout title="News" hero={<div className="h-56 w-full bg-cover bg-center md:h-72" style={{ backgroundImage: `url(${heroImg.url})` }} role="img" aria-label="Kid Buttons" />}>
+    <SiteLayout title="News" hero={<MainPhoto src={heroImg.url} alt="Kid Buttons at the turntables" />}>
       <div className="mx-auto max-w-3xl space-y-8">
         {mixes.slice(0, 5).map((m) => <MixPlayer key={m.key} feed={m.key} />)}
       </div>

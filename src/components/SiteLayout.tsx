@@ -32,7 +32,7 @@ export function SiteLayout({ title, children, hero }: { title: string; children:
         </nav>
       </header>
       <div className="mx-auto max-w-5xl px-6">
-        {hero ?? <div className="h-56 w-full bg-cover bg-center md:h-72" style={{ backgroundImage: `url(${party.url})`, backgroundPosition: "center 55%" }} role="img" aria-label={title} />}
+        {hero ?? <MainPhoto src={party.url} alt="Kid Buttons at the turntables" />}
       </div>
       <main className="mx-auto max-w-5xl px-6 pt-16 pb-32">
         <h1 className="mb-14 text-center text-xs uppercase tracking-[0.5em] text-muted-foreground">{title}</h1>
@@ -50,6 +50,10 @@ export function SiteLayout({ title, children, hero }: { title: string; children:
       </footer>
     </div>
   );
+}
+
+export function MainPhoto({ src, alt }: { src: string; alt: string }) {
+  return <img src={src} alt={alt} className="block h-auto w-full" />;
 }
 
 export function MixPlayer({ feed }: { feed: string }) {

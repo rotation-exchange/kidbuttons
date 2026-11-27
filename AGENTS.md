@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Render shared page photos at their natural aspect ratio rather than cover-cropping, so subjects and instruments remain visible at every screen width.
+- Keep imported Facebook show records separate from Mixcloud recordings; the show archive uses verified event links and locations, not inferred recording data.
