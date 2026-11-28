@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, MainPhoto } from "@/components/SiteLayout";
-import heroImg from "@/assets/clients_photo.jpg.asset.json";
+import heroImg from "@/assets/clients_photo_trimmed.jpg.asset.json";
 import { meta, clients } from "@/lib/site";
 
 export const Route = createFileRoute("/clients")({

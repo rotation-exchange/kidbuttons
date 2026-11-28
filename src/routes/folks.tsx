@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, MainPhoto } from "@/components/SiteLayout";
-import heroImg from "@/assets/folks_photo.jpg.asset.json";
+import heroImg from "@/assets/folks_photo_trimmed.jpg.asset.json";
 import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/folks")({
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/folks")({
 
 function Page() {
   return (
-    <SiteLayout title="Folks" hero={<MainPhoto src={heroImg.url} alt="Kid Buttons" />}>
+    <SiteLayout title="Folks" hero={<MainPhoto src={heroImg.url} alt="Dancers at a Kid Buttons party" />}>
       <div />
     </SiteLayout>
   );

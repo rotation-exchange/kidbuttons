@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, MainPhoto } from "@/components/SiteLayout";
-import heroImg from "@/assets/contact_photo.jpg.asset.json";
+import heroImg from "@/assets/contact_photo_replaced.jpg.asset.json";
 import { meta, links } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
 
 function Page() {
   return (
-    <SiteLayout title="Contact" hero={<MainPhoto src={heroImg.url} alt="Kid Buttons at the turntables" />}>
+    <SiteLayout title="Contact" hero={<MainPhoto src={heroImg.url} alt="Turntables and DJ equipment by the lake" />}>
       <div className="space-y-6 text-base md:text-lg">
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">Bookings</p>
         <a href={`mailto:${links.email}`} className="block hover:text-primary">{links.email}</a>

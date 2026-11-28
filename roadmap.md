@@ -1,5 +1,5 @@
 # Requested updates
-- [x] Import 48 past Facebook events and the upcoming event with date, title, venue/city, poster and event link.
-- [x] Use Lublin where Facebook has no venue or city; preserve listed locations exactly.
-- [x] Adjust every main photo so the DJ and instruments are not cropped out.
-- [x] Check desktop/mobile pages, run tests and save the changes.
+- [x] Crop the About, Media and Clients main photos as requested; soften Media’s rocky right side.
+- [x] Replace and crop the Folks and News photos; replace the Contact photo.
+- [x] Replace the Clients list and About Bio with the supplied text.
+- [x] Check the updated pages, run tests and save the changes.
