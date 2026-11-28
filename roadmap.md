@@ -1,4 +1,5 @@
 # Requested updates
-- [ ] Import the publicly accessible past Facebook events with date, venue, city, title, and event links.
-- [ ] Adjust every main photo so the DJ and instruments are not cropped out.
-- [ ] Check desktop/mobile pages and save the changes.
+- [x] Import 48 past Facebook events and the upcoming event with date, title, venue/city, poster and event link.
+- [x] Use Lublin where Facebook has no venue or city; preserve listed locations exactly.
+- [x] Adjust every main photo so the DJ and instruments are not cropped out.
+- [x] Check desktop/mobile pages, run tests and save the changes.
