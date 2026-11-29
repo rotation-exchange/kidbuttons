@@ -4,14 +4,28 @@ import heroImg from "@/assets/folks_photo_trimmed.jpg.asset.json";
 import { meta } from "@/lib/site";
 
 export const Route = createFileRoute("/folks")({
-  head: () => ({ meta: meta("Folks — Kid Buttons", "DJs, radios and selectors Kid Buttons follows and respects.") }),
+  head: () => ({ meta: meta("Folks — Kid Buttons", "What DJs and selectors say about Kid Buttons.") }),
   component: Page,
 });
+
+const recommendations = [
+  ["DJ Mysterons", "Kid Buttons has a funky soul and an exceptional music tasty! He is a true music lover and a vinyl record digger. If you are looking for a party or an event when you can listen to music curated by love  and not the typical commercial hits playing everywhere else, don't look any further. Kid Buttons specialises in Funk, Soul, Disco, Jazz up to Caribbean, Latin and World Music sounds and he will make you dance and vibe with his musical selections."],
+  ["Jazz, Czyli  Blues", "dobry groove!"],
+  ["Mark-9ten", "Kid Buttons always comes with a bag full of tunes, that keep the dance floor rocking. He provides the grooves, so you provide the moves..."],
+  ["Papamango", "great selection & great mixing"],
+  ["r_cut_off", "Piotr has an excellent ear for music; he creates an incredible atmosphere during his sets—a perfect blend for both relaxing and dancing. I’m especially a fan of his funk sets! Thanks to him, the turntablist scene in Lublin (and beyond) has a space to thrive right in the heart of the city. It’s always a pleasure when he invites me to these events, and I’d love to invite others to join in—especially if you’re into scratching and into great music!"],
+  ["The Funk Lovin' Criminal", "Solidna selekcja i mix, pzdr!"],
+  ["Dax Jisco", "An incredibly broad, inspiring, and valuable selection. He is wholeheartedly committed to what he does. He has a cheerful personality that radiates openness and warmth—qualities you can hear in his sets, which he delivers with a sense of humility, yet full of energy."],
+] as const;
 
 function Page() {
   return (
     <SiteLayout title="Folks" hero={<MainPhoto src={heroImg.url} alt="Dancers at a Kid Buttons party" />}>
-      <div />
+      <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed">
+        {recommendations.map(([name, text]) => (
+          <p key={name}><strong className="font-semibold">{name}</strong> - {text}</p>
+        ))}
+      </div>
     </SiteLayout>
   );
 }

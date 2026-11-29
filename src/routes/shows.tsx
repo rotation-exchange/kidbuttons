@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MainPhoto, SiteLayout } from "@/components/SiteLayout";
-import heroImg from "@/assets/media_photo.jpg.asset.json";
+import heroImg from "@/assets/shows_photo_bright.jpg.asset.json";
 import { pastEvents, upcomingEvents, type FacebookEvent } from "@/lib/events";
 import { fmtDate, meta } from "@/lib/site";
 
