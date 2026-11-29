@@ -3,3 +3,5 @@
 - [x] Replace and crop the Folks and News photos; replace the Contact photo.
 - [x] Replace the Clients list and About Bio with the supplied text.
 - [x] Check the updated pages, run tests and save the changes.
+- [x] Restore News photo brightness and gently reduce blue/cyan tones.
+- [x] Display ten News mixes and verify the updated page.
