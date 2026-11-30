@@ -16,6 +16,7 @@ const recommendations = [
   ["r_cut_off", "Piotr has an excellent ear for music; he creates an incredible atmosphere during his sets—a perfect blend for both relaxing and dancing. I’m especially a fan of his funk sets! Thanks to him, the turntablist scene in Lublin (and beyond) has a space to thrive right in the heart of the city. It’s always a pleasure when he invites me to these events, and I’d love to invite others to join in—especially if you’re into scratching and into great music!"],
   ["The Funk Lovin' Criminal", "Solidna selekcja i mix, pzdr!"],
   ["Dax Jisco", "An incredibly broad, inspiring, and valuable selection. He is wholeheartedly committed to what he does. He has a cheerful personality that radiates openness and warmth—qualities you can hear in his sets, which he delivers with a sense of humility, yet full of energy."],
+  ["DJ Boogie", "Piotr is very nice and friendly person, which is reflected in his sets.\nHe has a vivid musical imagination and deftly navigates between styles. Most often, these are funk, soul, and latin jazz\nLikes to add something of his own—an instrument or some samples.\nAlways a positive groove and vibe."],
 ] as const;
 
 function Page() {
@@ -23,7 +24,7 @@ function Page() {
     <SiteLayout title="Folks" hero={<MainPhoto src={heroImg.url} alt="Dancers at a Kid Buttons party" />}>
       <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed">
         {recommendations.map(([name, text]) => (
-          <p key={name}><strong className="font-semibold">{name}</strong> - {text}</p>
+          <p key={name} className="whitespace-pre-line"><strong className="font-semibold">{name}</strong> - {text}</p>
         ))}
       </div>
     </SiteLayout>
