@@ -103,7 +103,7 @@ export const meta = (title: string, description: string) => [
 ];
 
 export const mission =
-  "All the warmness, coziness of the sound and place are necessary to relax. People desire to relax, reset, let go emotions. Experience and feel the catharsis of the art, of carefully, consciously selected set of sounds, tunes, vibrations and music in order to feel ...good. A job in such a space is about spiritual connectivity. You are in the place and time to deliver this kind of sound goodness. This is DJ's joy and service to the community.";
+  "All the warmth and coziness of the sound and the place are necessary for relaxation. People desire to relax, reset, and let go of emotions. They want to experience and feel the catharsis of art—of a carefully, consciously selected set of sounds, tunes, vibrations, and music—in order to feel good. A job in such a space is about spiritual connectivity. You are in the right place and time to deliver this kind of sound goodness. This is the DJ’s joy and service to the community.";
 
 export const genres = "soul / jazz / funk / disco / reggae / dub / Latin / Afro / Asian / middle east / all-tropical / and a lot more";
 
