@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, MixPlayer, MainPhoto } from "@/components/SiteLayout";
-import heroImg from "@/assets/news_photo_balanced.jpg.asset.json";
+import heroImg from "@/assets/news_photo_retouched.jpg.asset.json";
 import { meta, mixes } from "@/lib/site";
 
 export const Route = createFileRoute("/news")({
