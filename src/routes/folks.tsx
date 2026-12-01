@@ -17,6 +17,7 @@ const recommendations = [
   ["The Funk Lovin' Criminal", "Solidna selekcja i mix, pzdr!"],
   ["Dax Jisco", "An incredibly broad, inspiring, and valuable selection. He is wholeheartedly committed to what he does. He has a cheerful personality that radiates openness and warmth—qualities you can hear in his sets, which he delivers with a sense of humility, yet full of energy."],
   ["DJ Boogie", "Piotr is very nice and friendly person, which is reflected in his sets.\nHe has a vivid musical imagination and deftly navigates between styles. Most often, these are funk, soul, and latin jazz\nLikes to add something of his own—an instrument or some samples.\nAlways a positive groove and vibe."],
+  ["Stanisław Warchoł (Chilly Breeze, Lublin Street Band)", "Nietuzinkowa selekcja, w każdym secie zawarta muzyczna podróż i odrębna historia, dużo bujających groovów, egzotycznych rytmów, no i jazzowy sznyt, chce się tańczyć"],
 ] as const;
 
 function Page() {
