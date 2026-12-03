@@ -18,6 +18,7 @@ const recommendations = [
   ["Dax Jisco", "An incredibly broad, inspiring, and valuable selection. He is wholeheartedly committed to what he does. He has a cheerful personality that radiates openness and warmth—qualities you can hear in his sets, which he delivers with a sense of humility, yet full of energy."],
   ["DJ Boogie", "Piotr is very nice and friendly person, which is reflected in his sets.\nHe has a vivid musical imagination and deftly navigates between styles. Most often, these are funk, soul, and latin jazz\nLikes to add something of his own—an instrument or some samples.\nAlways a positive groove and vibe."],
   ["Stanisław Warchoł (Chilly Breeze, Lublin Street Band)", "Nietuzinkowa selekcja, w każdym secie zawarta muzyczna podróż i odrębna historia, dużo bujających groovów, egzotycznych rytmów, no i jazzowy sznyt, chce się tańczyć"],
+  ["UMB (Vinyl Sombreroz)", "Kid Buttons ogarnia jakościowe selekcje, które bujają ze smakiem. W jego setach zawsze można wyłapać jakieś muzyczne smaczki, których ciężko szukać gdzie indziej. Sam zaraża dobrą energią, potrafi nakręcić ludzi i dobrze czuje klimat imprezy. Znam go zarówno z setów, przy których można się porządnie spocić na parkiecie, jak i tych do posłuchania przy drinku w barze. I jedno, i drugie robi bardzo dobrze!"],
 ] as const;
 
 function Page() {

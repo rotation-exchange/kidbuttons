@@ -1,4 +1,6 @@
 # Requested updates
+- [x] Add UMB’s recommendation at the end of Folks.
+- [x] Retouch the remaining small bright spot on the DJ’s shoulder in News and check both pages.
 - [x] Crop the About, Media and Clients main photos as requested; soften Media’s rocky right side.
 - [x] Replace and crop the Folks and News photos; replace the Contact photo.
 - [x] Replace the Clients list and About Bio with the supplied text.
