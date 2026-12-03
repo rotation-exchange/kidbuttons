@@ -12,16 +12,11 @@ export default defineConfig({
           plugins: [
             {
               name: "fix-nitro-ssr-input",
-              configEnvironment(name, config) {
-                if (name === "ssr" || name === "nitro") {
-                  config.build ??= {};
-                  config.build.rolldownOptions ??= {};
-                  if (
-                    typeof config.build.rolldownOptions.input === "string" &&
-                    config.build.rolldownOptions.input.endsWith(".html")
-                  ) {
-                    config.build.rolldownOptions.input = "src/server.ts";
-                  }
+              configResolved(config) {
+                const envConfig = config.environments?.nitro ?? config.environments?.ssr;
+                const input = envConfig?.build?.rolldownOptions?.input;
+                if (typeof input === "string" && input.endsWith(".html")) {
+                  envConfig.build.rolldownOptions.input = "src/server.ts";
                 }
               },
             },
