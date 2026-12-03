@@ -9,15 +9,23 @@ export default defineConfig({
     ? {
         vite: {
           base: basePath === "/" ? "/" : `${basePath}/`,
-          environments: {
-            ssr: {
-              build: {
-                rolldownOptions: {
-                  input: "src/server.ts",
-                },
+          plugins: [
+            {
+              name: "fix-nitro-ssr-input",
+              configEnvironment(name, config) {
+                if (name === "ssr" || name === "nitro") {
+                  config.build ??= {};
+                  config.build.rolldownOptions ??= {};
+                  if (
+                    typeof config.build.rolldownOptions.input === "string" &&
+                    config.build.rolldownOptions.input.endsWith(".html")
+                  ) {
+                    config.build.rolldownOptions.input = "src/server.ts";
+                  }
+                }
               },
             },
-          },
+          ],
         },
       }
     : {}),
@@ -26,10 +34,12 @@ export default defineConfig({
     ...(githubPages
       ? {
           router: { basepath: basePath },
-          pages: PUBLIC_ROUTES.map((path) => ({ path })),
+          pages: PUBLIC_ROUTES.map((path) => ({
+            path: basePath === "/" ? path : `${basePath}${path === "/" ? "" : path}`,
+          })),
           prerender: { enabled: true, autoStaticPathsDiscovery: false },
         }
       : {}),
   },
-  ...(githubPages ? { nitro: { preset: "github_pages" } } : {}),
+  ...(githubPages ? { nitro: { preset: "static" } } : {}),
 });
