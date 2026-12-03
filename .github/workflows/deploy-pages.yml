@@ -1,0 +1,72 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Set up Node.js for the deployment script
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Detect the public base path
+        shell: bash
+        run: |
+          repository="${GITHUB_REPOSITORY##*/}"
+          owner_site="${GITHUB_REPOSITORY_OWNER,,}.github.io"
+          if [[ "${repository,,}" == "$owner_site" ]]; then
+            echo "BASE_PATH=/" >> "$GITHUB_ENV"
+          else
+            echo "BASE_PATH=/$repository" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build all public pages
+        run: bun run build
+        env:
+          GITHUB_PAGES: "true"
+
+      - name: Copy photos and prepare SPA fallback
+        run: node scripts/prepare-github-pages.ts
+        env:
+          GITHUB_PAGES_OUTPUT: .output/public
+          LOVABLE_ASSET_ORIGIN: https://kidbuttons.lovable.app
+
+      - name: Upload the static site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .output/public
+
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
