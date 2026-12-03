@@ -4,6 +4,23 @@ import { normalizeBasePath, PUBLIC_ROUTES } from "./scripts/prepare-github-pages
 const githubPages = process.env["GITHUB_PAGES"] === "true";
 const basePath = normalizeBasePath(process.env["BASE_PATH"]);
 
+function sanitizeNonHtmlInput(input: unknown, fallback: string): unknown {
+  if (typeof input === "string") {
+    return input.endsWith(".html") ? fallback : input;
+  }
+  if (Array.isArray(input)) {
+    const filtered = input.filter((item) => typeof item !== "string" || !item.endsWith(".html"));
+    return filtered.length > 0 ? filtered : fallback;
+  }
+  if (input && typeof input === "object") {
+    const entries = Object.entries(input).filter(
+      ([, value]) => typeof value !== "string" || !value.endsWith(".html"),
+    );
+    return entries.length > 0 ? Object.fromEntries(entries) : fallback;
+  }
+  return input;
+}
+
 export default defineConfig({
   ...(githubPages
     ? {
@@ -12,11 +29,16 @@ export default defineConfig({
           plugins: [
             {
               name: "fix-nitro-ssr-input",
-              configResolved(config) {
-                const envConfig = config.environments?.nitro ?? config.environments?.ssr;
-                const input = envConfig?.build?.rolldownOptions?.input;
-                if (typeof input === "string" && input.endsWith(".html")) {
-                  envConfig.build.rolldownOptions.input = "src/server.ts";
+              configEnvironment(name, config) {
+                if (name !== "client") {
+                  config.build ??= {};
+                  config.build.rolldownOptions ??= {};
+                  if (config.build.rolldownOptions.input !== undefined) {
+                    config.build.rolldownOptions.input = sanitizeNonHtmlInput(
+                      config.build.rolldownOptions.input,
+                      "src/server.ts",
+                    ) as typeof config.build.rolldownOptions.input;
+                  }
                 }
               },
             },
@@ -29,9 +51,7 @@ export default defineConfig({
     ...(githubPages
       ? {
           router: { basepath: basePath },
-          pages: PUBLIC_ROUTES.map((path) => ({
-            path: basePath === "/" ? path : `${basePath}${path === "/" ? "" : path}`,
-          })),
+          pages: PUBLIC_ROUTES.map((path) => ({ path })),
           prerender: { enabled: true, autoStaticPathsDiscovery: false },
         }
       : {}),
