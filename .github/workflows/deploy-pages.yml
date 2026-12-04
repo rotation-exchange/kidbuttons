@@ -40,16 +40,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Detect the public base path
+      - name: Set base path for custom domain
         shell: bash
-        run: |
-          repository="${GITHUB_REPOSITORY##*/}"
-          owner_site="${GITHUB_REPOSITORY_OWNER,,}.github.io"
-          if [[ "${repository,,}" == "$owner_site" ]]; then
-            echo "BASE_PATH=/" >> "$GITHUB_ENV"
-          else
-            echo "BASE_PATH=/$repository" >> "$GITHUB_ENV"
-          fi
+        run: echo "BASE_PATH=/" >> "$GITHUB_ENV"
 
       - name: Build all public pages
         run: bun run build
@@ -61,6 +54,15 @@ jobs:
         env:
           GITHUB_PAGES_OUTPUT: .output/public
           LOVABLE_ASSET_ORIGIN: https://kidbuttons.lovable.app
+
+      - name: Ensure CNAME is included in build output
+        shell: bash
+        run: |
+          if [ -f "CNAME" ]; then
+            cp CNAME .output/public/CNAME
+          elif [ -f "public/CNAME" ]; then
+            cp public/CNAME .output/public/CNAME
+          fi
 
       - name: Upload the static site
         uses: actions/upload-pages-artifact@v5
