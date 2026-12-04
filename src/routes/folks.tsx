@@ -19,23 +19,7 @@ const recommendations = [
   ["DJ Boogie", "Piotr is very nice and friendly person, which is reflected in his sets.\nHe has a vivid musical imagination and deftly navigates between styles. Most often, these are funk, soul, and latin jazz\nLikes to add something of his own—an instrument or some samples.\nAlways a positive groove and vibe."],
   ["Stanisław Warchoł (Chilly Breeze, Lublin Street Band)", "Nietuzinkowa selekcja, w każdym secie zawarta muzyczna podróż i odrębna historia, dużo bujających groovów, egzotycznych rytmów, no i jazzowy sznyt, chce się tańczyć"],
   ["UMB (Vinyl Sombreroz)", "Kid Buttons ogarnia jakościowe selekcje, które bujają ze smakiem. W jego setach zawsze można wyłapać jakieś muzyczne smaczki, których ciężko szukać gdzie indziej. Sam zaraża dobrą energią, potrafi nakręcić ludzi i dobrze czuje klimat imprezy. Znam go zarówno z setów, przy których można się porządnie spocić na parkiecie, jak i tych do posłuchania przy drinku w barze. I jedno, i drugie robi bardzo dobrze!"],
-  ["DJ Late (Jazztko)", `Piotrka poznałem mieszkając w Krakowie. Był to dość ciekawy muzycznie okres dla tego miasta. Inna era.
-
-Zanim zamieszkaliśmy razem, trafiłem do mitycznej Carycy (RIP) na Wielopolu, gdzie czarował swoją eklektyczną i oryginalną winylową kolekcją okraszając swoje miksy całkiem profesjonalnymi skreczami. Pierwszy raz widziałem dedykowany temu procederowi specjalny instrument DJski zaprojektowany przez legendę - DJa Q-Berta.
-
-Kiedy jeszcze nie byłem rozpoznawalny w lokalnym klubowym światku zaprosił mnie do grania kilku imprez.
-
-Wierny tradycyjnym technikom, Buttons bardzo szybko zaadoptował się do nowinek technicznych takich jak Serato, Dicery i inne popularne dziś gadżety.
-
-Zawsze imponował mi nieograniczaniem się do łączenia końców jednych utworów z początkami drugich w tym samym gatunku. Komponował słuchowiska, tworzył edity, mieliśmy nawet w domu klasyczną bitmaszynę Akai MPC.
-
-Szybko razem zaczęliśmy buszować po krakowskich antykwariatach oraz odwiedzać najciekawsze kluby w mieście.
-
-Po niezliczonych nocach spędzonych na pokazywaniu sobie nieznanej muzyki (wspomnę tylko, że wciągnął mnie w magię cumbii na dekadę przed powszechną modą na ten styl) podjęliśmy się współtworzenia jedynej w swoim rodzaju audycji Mikstejp na gościnnych falach legendarnej rozgłośni Radiofonia.
-
-Jako osoba niezwykle pozytywna i charyzmatyczna ułatwił mi poznanie wielu ciekawych postaci ze "sceny". Muszę też dodać, że dzięki ciekawości jego umysłu i otwartości na różne punkty widzenia był też doskonałym partnerem do polemik na tematy zupełnie niemuzyczne.
-
-Od dawna obaj nie mieszkamy w Krakowie i choć gram już zupełnie inną muzykę nadal pozostaje dla mnie inspiracją. I jako oryginalny DJ i jako pełen ciepła i uważnej wrażliwości człowiek.`],
+  ["DJ Late (Jazztko)", "Piotrka poznałem mieszkając w Krakowie. Był to dość ciekawy muzycznie okres dla tego miasta. Inna era. Zanim zamieszkaliśmy razem, trafiłem do mitycznej Carycy (RIP) na Wielopolu, gdzie czarował swoją eklektyczną i oryginalną winylową kolekcją okraszając swoje miksy całkiem profesjonalnymi skreczami. Pierwszy raz widziałem dedykowany temu procederowi specjalny instrument DJski zaprojektowany przez legendę - DJa Q-Berta. Kiedy jeszcze nie byłem rozpoznawalny w lokalnym klubowym światku zaprosił mnie do grania kilku imprez. Wierny tradycyjnym technikom, Buttons bardzo szybko zaadoptował się do nowinek technicznych takich jak Serato, Dicery i inne popularne dziś gadżety. Zawsze imponował mi nieograniczaniem się do łączenia końców jednych utworów z początkami drugich w tym samym gatunku. Komponował słuchowiska, tworzył edity, mieliśmy nawet w domu klasyczną bitmaszynę Akai MPC. Szybko razem zaczęliśmy buszować po krakowskich antykwariatach oraz odwiedzać najciekawsze kluby w mieście. Po niezliczonych nocach spędzonych na pokazywaniu sobie nieznanej muzyki (wspomnę tylko, że wciągnął mnie w magię cumbii na dekadę przed powszechną modą na ten styl) podjęliśmy się współtworzenia jedynej w swoim rodzaju audycji Mikstejp na gościnnych falach legendarnej rozgłośni Radiofonia. Jako osoba niezwykle pozytywna i charyzmatyczna ułatwił mi poznanie wielu ciekawych postaci ze \"sceny\". Muszę też dodać, że dzięki ciekawości jego umysłu i otwartości na różne punkty widzenia był też doskonałym partnerem do polemik na tematy zupełnie niemuzyczne. Od dawna obaj nie mieszkamy w Krakowie i choć gram już zupełnie inną muzykę nadal pozostaje dla mnie inspiracją. I jako oryginalny DJ i jako pełen ciepła i uważnej wrażliwości człowiek."],
 ] as const;
 
 function Page() {
