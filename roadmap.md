@@ -1,6 +1,6 @@
 # Requested updates
-- [ ] Add a GitHub Actions workflow for automatic GitHub Pages deployment.
-- [ ] Add a static GitHub Pages build with repository base-path support.
+- [x] Add a GitHub Actions workflow for automatic GitHub Pages deployment.
+- [x] Add a static GitHub Pages build with repository base-path support.
 - [ ] Copy the site's photos into the static deployment and add the SPA 404 fallback.
 - [ ] Test the deployment preparation and verify the existing Lovable app still builds.
 

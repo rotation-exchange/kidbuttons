@@ -31,4 +31,4 @@ use the editor.
 
 - Render shared page photos at their natural aspect ratio rather than cover-cropping, so subjects and instruments remain visible at every screen width.
 - Keep imported Facebook show records separate from Mixcloud recordings; the show archive uses verified event links and locations, not inferred recording data.
-- GitHub Pages deployment is a separate static build enabled by `GITHUB_PAGES=true`; keep the normal Lovable build server-based and leave prerendering disabled there.
+- GitHub Pages deployment is a separate static build enabled by `GITHUB_PAGES=true` (Nitro off; scripts/prepare-github-pages.ts renders routes from dist/server) because Nitro prerender fails outside Lovable; keep the normal Lovable build server-based and leave prerendering disabled there.

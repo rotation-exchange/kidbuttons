@@ -61,8 +61,8 @@ describe("GitHub Pages preparation", () => {
 
     expect(fallback).toBe(index);
     expect(index).toContain('src="/kid-buttons/__l5e/assets-v1/photo-id/photo.jpg"');
-    expect(await readFile(path.join(outputDir, "__l5e/assets-v1/photo-id/photo.jpg"))).toEqual(
-      new Uint8Array([1, 2, 3]),
+    expect([...(await readFile(path.join(outputDir, "__l5e/assets-v1/photo-id/photo.jpg")))]).toEqual(
+      [1, 2, 3],
     );
     expect(await readFile(path.join(outputDir, ".nojekyll"), "utf8")).toBe("");
   });
@@ -76,5 +76,13 @@ describe("GitHub Pages preparation", () => {
   it("accepts a repository name and rejects path traversal in the base path", () => {
     expect(normalizeBasePath("kid-buttons/")).toBe("/kid-buttons");
     expect(() => normalizeBasePath("/../other-site")).toThrow("Invalid GitHub Pages base path");
+  });
+});
+
+describe("GitHub Pages route URLs", () => {
+  it("renders routes under the repository path", async () => {
+    const { routeUrl } = await import("../../scripts/prepare-github-pages.ts");
+    expect(routeUrl("/about", "/kid-buttons")).toBe("http://localhost/kid-buttons/about");
+    expect(routeUrl("/", "/")).toBe("http://localhost/");
   });
 });

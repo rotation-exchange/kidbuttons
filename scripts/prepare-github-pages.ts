@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -22,6 +22,44 @@ const DOWNLOAD_ATTEMPTS = 3;
 type AssetPointer = {
   url: string;
 };
+
+type ServerEntry = {
+  fetch: (request: Request, env?: unknown, ctx?: unknown) => Promise<Response> | Response;
+};
+
+type RenderOptions = {
+  clientDir: string;
+  outputDir: string;
+  basePath: string;
+  server: ServerEntry;
+};
+
+export function routeUrl(route: string, basePath: string): string {
+  const prefix = basePath === "/" ? "" : basePath;
+  return `http://localhost${prefix}${route === "/" ? "/" : route}`;
+}
+
+/** Renders every public route to <route>/index.html next to a copy of the client bundle. */
+export async function renderStaticPages(options: RenderOptions): Promise<void> {
+  const basePath = normalizeBasePath(options.basePath);
+  const outputDir = path.resolve(options.outputDir);
+  await rm(outputDir, { recursive: true, force: true });
+  await mkdir(outputDir, { recursive: true });
+  await cp(options.clientDir, outputDir, { recursive: true });
+
+  for (const route of PUBLIC_ROUTES) {
+    const response = await options.server.fetch(
+      new Request(routeUrl(route, basePath), { headers: { accept: "text/html" } }),
+    );
+    const html = await response.text();
+    if (response.status !== 200 || !html.includes("<html")) {
+      throw new Error(`Rendering ${route} failed with status ${response.status}`);
+    }
+    const htmlPath = path.join(outputDir, route === "/" ? "index.html" : `${route.slice(1)}/index.html`);
+    await mkdir(path.dirname(htmlPath), { recursive: true });
+    await writeFile(htmlPath, html);
+  }
+}
 
 type PrepareOptions = {
   projectRoot: string;
@@ -174,10 +212,20 @@ export async function prepareGithubPages(options: PrepareOptions): Promise<{ ass
 
 async function main(): Promise<void> {
   const projectRoot = process.cwd();
+  const outputDir = process.env["GITHUB_PAGES_OUTPUT"] || path.join(projectRoot, ".output", "public");
+  const basePath = process.env["BASE_PATH"] || "/";
+  const serverPath = path.join(projectRoot, "dist", "server", "server.js");
+  const serverModule = (await import(pathToFileURL(serverPath).href)) as { default: ServerEntry };
+  await renderStaticPages({
+    clientDir: path.join(projectRoot, "dist", "client"),
+    outputDir,
+    basePath,
+    server: serverModule.default,
+  });
   const result = await prepareGithubPages({
     projectRoot,
-    outputDir: process.env["GITHUB_PAGES_OUTPUT"] || path.join(projectRoot, ".output", "public"),
-    basePath: process.env["BASE_PATH"] || "/",
+    outputDir,
+    basePath,
     assetOrigin: process.env["LOVABLE_ASSET_ORIGIN"] || "https://kidbuttons.lovable.app",
     fetchImpl: fetch,
   });
