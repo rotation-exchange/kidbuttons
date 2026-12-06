@@ -105,7 +105,7 @@ export const meta = (title: string, description: string) => [
 export const mission =
   "All the warmth and coziness of the sound and the place are necessary for relaxation. People desire to relax, reset, and let go of emotions. They want to experience and feel the catharsis of art—of a carefully, consciously selected set of sounds, tunes, vibrations, and music—in order to feel good. A job in such a space is about spiritual connectivity. You are in the right place and time to deliver this kind of sound goodness. This is the DJ’s joy and service to the community.";
 
-export const genres = "soul / jazz / funk / broken beat/ disco / rap / reggae / dub / Latin / Afro / Asian / middle east / all-tropical / and a lot more";
+export const genres = "soul / jazz / funk / broken beat / disco / rap / reggae / dub / Latin / Afro / Asian / middle east / all-tropical / and a lot more";
 
 export const featured = [
   "Badboe (Good Groove, DK)", "Daladala Soundz (GER)", "Fisz (PL)", "Macio Moretti (PL)", "Dirty Dubsters (Break Down Rec, IRL)",
