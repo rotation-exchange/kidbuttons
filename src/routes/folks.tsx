@@ -10,6 +10,7 @@ export const Route = createFileRoute("/folks")({
 
 const recommendations = [
   ["DJ Mysterons", "Kid Buttons has a funky soul and an exceptional music tasty! He is a true music lover and a vinyl record digger. If you are looking for a party or an event when you can listen to music curated by love  and not the typical commercial hits playing everywhere else, don't look any further. Kid Buttons specialises in Funk, Soul, Disco, Jazz up to Caribbean, Latin and World Music sounds and he will make you dance and vibe with his musical selections."],
+  ["Franciszek Znamierowski", "Kid Buttons to DJ, który traktuje muzykę jak podróż, i to dosłownie. Jego sety niosą ślady miejsc, w których bywał, oraz efekty długich muzycznych poszukiwań: od tropikalnych rytmów, przez jazz i breaki, po brzmienia, o których istnieniu większość z nas nie miała pojęcia. Widać, że jest muzycznym badaczem, który szuka, odkrywa i dzieli się tym z publicznością z ciekawością i luzem. Cykl imprez „Uszy Duszy” w Zielonym Talerzyku: ludzie tańczą, uśmiechają się i dają się prowadzić w nieoczywiste rejony. Polecam każdemu, kto lubi muzykę, która zaskakuje, ale też naprawdę rusza."],
   ["Jazz, Czyli  Blues", "dobry groove!"],
   ["Mark-9ten", "Kid Buttons always comes with a bag full of tunes, that keep the dance floor rocking. He provides the grooves, so you provide the moves..."],
   ["Papamango", "great selection & great mixing"],
