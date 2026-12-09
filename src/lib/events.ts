@@ -32,7 +32,7 @@ export const upcomingEvents: FacebookEvent[] = [
     id: "1062660656872500",
     date: "2026-12-18",
     title: "BENEFIS KRAJOWEGO CENTRUM CHOREOGRAFICZNEGO W LUBLINIE",
-    location: "ul. Peowiaków 12 · Lublin",
+    location: "Centrum Kultury w Lublinie · Lublin",
     url: "https://www.facebook.com/events/1062660656872500/",
     image: poster("1062660656872500"),
   },

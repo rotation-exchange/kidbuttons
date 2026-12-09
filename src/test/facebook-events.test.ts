@@ -54,7 +54,7 @@ describe("Facebook show archive", () => {
     expect(event).toMatchObject({
       date: "2026-12-18",
       title: "BENEFIS KRAJOWEGO CENTRUM CHOREOGRAFICZNEGO W LUBLINIE",
-      location: "ul. Peowiaków 12 · Lublin",
+      location: "Centrum Kultury w Lublinie · Lublin",
       url: "https://www.facebook.com/events/1062660656872500/",
     });
     expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
