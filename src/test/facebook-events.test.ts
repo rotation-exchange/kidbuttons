@@ -4,10 +4,10 @@ import { pastEvents, upcomingEvents } from "@/lib/events";
 const allEvents = [...upcomingEvents, ...pastEvents];
 
 describe("Facebook show archive", () => {
-  it("includes both upcoming shows and all 48 recovered past events", () => {
-    expect(upcomingEvents).toHaveLength(2);
+  it("includes three upcoming shows and all 48 recovered past events", () => {
+    expect(upcomingEvents).toHaveLength(3);
     expect(pastEvents).toHaveLength(48);
-    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(50);
+    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(51);
   });
 
   it("links recovered shows to their own Facebook events and has local posters", () => {
@@ -45,6 +45,17 @@ describe("Facebook show archive", () => {
       title: "Jazz Kissa Nights / Hipnoza x Paul's Boutique / Kid Buttons",
       location: "Jazz Club Hipnoza · Katowice",
       url: "https://www.facebook.com/100064861383126/videos/pcb.1628337172671647/2648606508895014",
+    });
+    expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
+  });
+
+  it("includes the choreography centre benefit on 18 December in Lublin", () => {
+    const event = upcomingEvents.find((event) => event.id === "1062660656872500");
+    expect(event).toMatchObject({
+      date: "2026-12-18",
+      title: "BENEFIS KRAJOWEGO CENTRUM CHOREOGRAFICZNEGO W LUBLINIE",
+      location: "ul. Peowiaków 12 · Lublin",
+      url: "https://www.facebook.com/events/1062660656872500/",
     });
     expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
   });

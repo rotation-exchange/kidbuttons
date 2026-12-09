@@ -29,6 +29,14 @@ export const upcomingEvents: FacebookEvent[] = [
     image: poster("2648606508895014"),
   },
   {
+    id: "1062660656872500",
+    date: "2026-12-18",
+    title: "BENEFIS KRAJOWEGO CENTRUM CHOREOGRAFICZNEGO W LUBLINIE",
+    location: "ul. Peowiaków 12 · Lublin",
+    url: "https://www.facebook.com/events/1062660656872500/",
+    image: poster("1062660656872500"),
+  },
+  {
     id: "2924142224629948",
     date: "2026-12-31",
     title: "Kid Buttons aka Uszy Duszy / Sylwestrowy Skład LFA // Funk & Tropical New Year's Eve",
