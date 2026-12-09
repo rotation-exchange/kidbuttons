@@ -1,4 +1,4 @@
-// Verified Facebook event records. Mixcloud recordings live separately in site.ts.
+// Facebook event records and user-supplied show announcements. Mixcloud recordings live separately in site.ts.
 const posterModules = import.meta.glob("../assets/event-*.jpg.asset.json", {
   eager: true,
   import: "default",
@@ -20,6 +20,14 @@ export type FacebookEvent = {
 };
 
 export const upcomingEvents: FacebookEvent[] = [
+  {
+    id: "2648606508895014",
+    date: "2026-12-12",
+    title: "Jazz Kissa Nights / Hipnoza x Paul's Boutique / Kid Buttons",
+    location: "Hipnoza",
+    url: "https://www.facebook.com/100064861383126/videos/pcb.1628337172671647/2648606508895014",
+    image: poster("2648606508895014"),
+  },
   {
     id: "2924142224629948",
     date: "2026-12-31",

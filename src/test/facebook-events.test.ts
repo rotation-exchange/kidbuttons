@@ -4,14 +4,14 @@ import { pastEvents, upcomingEvents } from "@/lib/events";
 const allEvents = [...upcomingEvents, ...pastEvents];
 
 describe("Facebook show archive", () => {
-  it("includes the upcoming listing and all 48 recovered past events", () => {
-    expect(upcomingEvents).toHaveLength(1);
+  it("includes both upcoming shows and all 48 recovered past events", () => {
+    expect(upcomingEvents).toHaveLength(2);
     expect(pastEvents).toHaveLength(48);
-    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(49);
+    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(50);
   });
 
-  it("links every show to its own Facebook event and has a local poster", () => {
-    for (const event of allEvents) {
+  it("links recovered shows to their own Facebook events and has local posters", () => {
+    for (const event of allEvents.filter((event) => event.id !== "2648606508895014")) {
       expect(event.url).toBe(`https://www.facebook.com/events/${event.id}/`);
       expect(event.image).not.toBe("");
     }
@@ -31,10 +31,21 @@ describe("Facebook show archive", () => {
   });
 
   it("includes the upcoming New Year's Eve event", () => {
-    expect(upcomingEvents[0]).toMatchObject({
+    expect(upcomingEvents.find((event) => event.id === "2924142224629948")).toMatchObject({
       id: "2924142224629948",
       date: "2026-12-31",
       location: "Lubelska Formacja Artystyczna · Lublin",
     });
+  });
+
+  it("includes Jazz Kissa Nights on 12 December with the supplied Facebook announcement", () => {
+    const event = upcomingEvents.find((event) => event.id === "2648606508895014");
+    expect(event).toMatchObject({
+      date: "2026-12-12",
+      title: "Jazz Kissa Nights / Hipnoza x Paul's Boutique / Kid Buttons",
+      location: "Hipnoza",
+      url: "https://www.facebook.com/100064861383126/videos/pcb.1628337172671647/2648606508895014",
+    });
+    expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
   });
 });
