@@ -48,6 +48,14 @@ export const upcomingEvents: FacebookEvent[] = [
 
 export const pastEvents: FacebookEvent[] = [
   {
+    id: "1640629517428386",
+    date: "2026-10-17",
+    title: "Hip Hop Hub - All Day Session",
+    location: "Rynek 18, 20-111 Lublin, Poland · Lublin",
+    url: "https://www.facebook.com/events/1640629517428386/",
+    image: poster("1640629517428386"),
+  },
+  {
     id: "901506722470668",
     date: "2026-04-06",
     title: "NO PRESSURE || Kid Buttons | 06.04.20206 18:00 - 22:00 | Scena Avatary Miasta",

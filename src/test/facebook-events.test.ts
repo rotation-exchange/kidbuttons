@@ -4,10 +4,10 @@ import { pastEvents, upcomingEvents } from "@/lib/events";
 const allEvents = [...upcomingEvents, ...pastEvents];
 
 describe("Facebook show archive", () => {
-  it("includes three upcoming shows and all 48 recovered past events", () => {
+  it("includes three upcoming shows and all 49 recovered past events", () => {
     expect(upcomingEvents).toHaveLength(3);
-    expect(pastEvents).toHaveLength(48);
-    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(51);
+    expect(pastEvents).toHaveLength(49);
+    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(52);
   });
 
   it("links recovered shows to their own Facebook events and has local posters", () => {
@@ -47,6 +47,23 @@ describe("Facebook show archive", () => {
       url: "https://www.facebook.com/100064861383126/videos/pcb.1628337172671647/2648606508895014",
     });
     expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
+  });
+
+  it("lists past shows newest date first", () => {
+    const dates = pastEvents.map((event) => event.date);
+    expect([...dates].sort().reverse()).toEqual(dates);
+  });
+
+  it("includes the Hip Hop Hub all day session on 17 October 2026 in Lublin", () => {
+    const event = pastEvents.find((event) => event.id === "1640629517428386");
+    expect(event).toMatchObject({
+      date: "2026-10-17",
+      title: "Hip Hop Hub - All Day Session",
+      location: "Rynek 18, 20-111 Lublin, Poland · Lublin",
+      url: "https://www.facebook.com/events/1640629517428386/",
+    });
+    expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
+    expect(pastEvents[0]?.id).toBe("1640629517428386");
   });
 
   it("includes the choreography centre benefit on 18 December in Lublin", () => {
