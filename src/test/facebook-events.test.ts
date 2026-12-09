@@ -43,7 +43,7 @@ describe("Facebook show archive", () => {
     expect(event).toMatchObject({
       date: "2026-12-12",
       title: "Jazz Kissa Nights / Hipnoza x Paul's Boutique / Kid Buttons",
-      location: "Hipnoza",
+      location: "Jazz Club Hipnoza · Katowice",
       url: "https://www.facebook.com/100064861383126/videos/pcb.1628337172671647/2648606508895014",
     });
     expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
