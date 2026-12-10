@@ -71,7 +71,7 @@ describe("Facebook show archive", () => {
     expect(event).toMatchObject({
       date: "2026-11-07",
       title: "30. Międzynarodowe Spotkania Teatrów Tańca",
-      location: "Miasto Lublin · Lublin",
+      location: "Centrum Kultury w Lublinie · Lublin",
       url: "https://www.facebook.com/events/1122782343501263/",
     });
     expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);

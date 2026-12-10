@@ -51,7 +51,7 @@ export const pastEvents: FacebookEvent[] = [
     id: "1122782343501263",
     date: "2026-11-07",
     title: "30. Międzynarodowe Spotkania Teatrów Tańca",
-    location: "Miasto Lublin · Lublin",
+    location: "Centrum Kultury w Lublinie · Lublin",
     url: "https://www.facebook.com/events/1122782343501263/",
     image: poster("1122782343501263"),
   },
