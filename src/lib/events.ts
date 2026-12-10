@@ -48,6 +48,14 @@ export const upcomingEvents: FacebookEvent[] = [
 
 export const pastEvents: FacebookEvent[] = [
   {
+    id: "1122782343501263",
+    date: "2026-11-07",
+    title: "30. Międzynarodowe Spotkania Teatrów Tańca",
+    location: "Miasto Lublin · Lublin",
+    url: "https://www.facebook.com/events/1122782343501263/",
+    image: poster("1122782343501263"),
+  },
+  {
     id: "1640629517428386",
     date: "2026-10-17",
     title: "Hip Hop Hub - All Day Session",

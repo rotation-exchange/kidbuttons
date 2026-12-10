@@ -4,10 +4,10 @@ import { pastEvents, upcomingEvents } from "@/lib/events";
 const allEvents = [...upcomingEvents, ...pastEvents];
 
 describe("Facebook show archive", () => {
-  it("includes three upcoming shows and all 49 recovered past events", () => {
+  it("includes three upcoming shows and all 50 recovered past events", () => {
     expect(upcomingEvents).toHaveLength(3);
-    expect(pastEvents).toHaveLength(49);
-    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(52);
+    expect(pastEvents).toHaveLength(50);
+    expect(new Set(allEvents.map((event) => event.id))).toHaveLength(53);
   });
 
   it("links recovered shows to their own Facebook events and has local posters", () => {
@@ -63,7 +63,19 @@ describe("Facebook show archive", () => {
       url: "https://www.facebook.com/events/1640629517428386/",
     });
     expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
-    expect(pastEvents[0]?.id).toBe("1640629517428386");
+    expect(pastEvents[1]?.id).toBe("1640629517428386");
+  });
+
+  it("includes the 30th International Dance Theatres Festival on 7 November 2026 in Lublin", () => {
+    const event = pastEvents.find((event) => event.id === "1122782343501263");
+    expect(event).toMatchObject({
+      date: "2026-11-07",
+      title: "30. Międzynarodowe Spotkania Teatrów Tańca",
+      location: "Miasto Lublin · Lublin",
+      url: "https://www.facebook.com/events/1122782343501263/",
+    });
+    expect(event?.image).toMatch(/^\/__l5e\/assets-v1\//);
+    expect(pastEvents[0]?.id).toBe("1122782343501263");
   });
 
   it("includes the choreography centre benefit on 18 December in Lublin", () => {
