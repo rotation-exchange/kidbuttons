@@ -48,6 +48,7 @@ export const clients = [
   "Fundacja Sztukmistrze / European Juggling Convention 2023",
   "Hades",
   "Imbir",
+  "Jazz Club Hipnoza",
   "Klub Plastyków „Wyspiański”",
   "Krzysztofory",
   "LFA / R18",
