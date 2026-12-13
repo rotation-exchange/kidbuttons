@@ -3,6 +3,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseDocument } from "yaml";
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 async function fileExists(filePath: string): Promise<boolean> {
   try {
     await readFile(filePath);
@@ -31,6 +35,39 @@ export async function validateWorkflowSyntax(workflowsDir: string): Promise<stri
     if (document.errors.length > 0) {
       const details = document.errors.map((error) => error.message).join("\n");
       throw new Error(`Invalid YAML in ${filePath}:\n${details}`);
+    }
+
+    const workflow: unknown = document.toJS();
+    if (!isRecord(workflow) || !isRecord(workflow.jobs) || Object.keys(workflow.jobs).length === 0) {
+      throw new Error(`Invalid YAML in ${filePath}: expected a workflow mapping with a non-empty jobs mapping.`);
+    }
+
+    for (const [jobName, job] of Object.entries(workflow.jobs)) {
+      if (!isRecord(job)) {
+        throw new Error(`Invalid YAML in ${filePath}: job "${jobName}" must be a mapping.`);
+      }
+      if (typeof job.uses === "string") continue;
+      if (!Array.isArray(job.steps) || job.steps.length === 0) {
+        throw new Error(`Invalid YAML in ${filePath}: job "${jobName}" must define a non-empty steps list.`);
+      }
+
+      for (const [index, step] of job.steps.entries()) {
+        if (!isRecord(step)) {
+          throw new Error(`Invalid YAML in ${filePath}: step ${index + 1} in job "${jobName}" must be a mapping.`);
+        }
+        if (typeof step.uses !== "string" && typeof step.run !== "string") {
+          throw new Error(
+            `Invalid YAML in ${filePath}: step ${index + 1} in job "${jobName}" must define uses or run.`,
+          );
+        }
+        for (const field of ["with", "env"] as const) {
+          if (field in step && !isRecord(step[field])) {
+            throw new Error(
+              `Invalid YAML in ${filePath}: "${field}" in step ${index + 1} of job "${jobName}" must be a mapping.`,
+            );
+          }
+        }
+      }
     }
   }
 

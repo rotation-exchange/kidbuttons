@@ -21,6 +21,12 @@ describe("deployment validation", () => {
     await expect(validateWorkflowSyntax(directory)).rejects.toThrow("Invalid YAML");
   });
 
+  it("rejects malformed YAML syntax", async () => {
+    const directory = await temporaryDirectory();
+    await writeFile(path.join(directory, "broken.yml"), "jobs: [\n");
+    await expect(validateWorkflowSyntax(directory)).rejects.toThrow("Invalid YAML");
+  });
+
   it("accepts a non-empty output with index.html and the required custom domain", async () => {
     const root = await temporaryDirectory();
     const output = path.join(root, "output");
