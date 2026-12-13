@@ -15,7 +15,17 @@ export const PUBLIC_ROUTES = [
 ] as const;
 
 const ASSET_PATH_PREFIX = "/__l5e/assets-v1/";
-const TEXT_EXTENSIONS = new Set([".html", ".js", ".mjs", ".css", ".json", ".svg", ".xml", ".txt", ".webmanifest"]);
+const TEXT_EXTENSIONS = new Set([
+  ".html",
+  ".js",
+  ".mjs",
+  ".css",
+  ".json",
+  ".svg",
+  ".xml",
+  ".txt",
+  ".webmanifest",
+]);
 const DOWNLOAD_CONCURRENCY = 6;
 const DOWNLOAD_ATTEMPTS = 3;
 
@@ -55,7 +65,10 @@ export async function renderStaticPages(options: RenderOptions): Promise<void> {
     if (response.status !== 200 || !html.includes("<html")) {
       throw new Error(`Rendering ${route} failed with status ${response.status}`);
     }
-    const htmlPath = path.join(outputDir, route === "/" ? "index.html" : `${route.slice(1)}/index.html`);
+    const htmlPath = path.join(
+      outputDir,
+      route === "/" ? "index.html" : `${route.slice(1)}/index.html`,
+    );
     await mkdir(path.dirname(htmlPath), { recursive: true });
     await writeFile(htmlPath, html);
   }
@@ -186,12 +199,51 @@ async function rewriteAssetReferences(outputDir: string, basePath: string): Prom
   );
 }
 
-export async function prepareGithubPages(options: PrepareOptions): Promise<{ assets: number; routes: number }> {
+async function copyCustomDomain(projectRoot: string, outputDir: string): Promise<boolean> {
+  const candidates = [path.join(projectRoot, "CNAME"), path.join(projectRoot, "public", "CNAME")];
+
+  for (const source of candidates) {
+    try {
+      await copyFile(source, path.join(outputDir, "CNAME"));
+      return true;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+  }
+
+  return false;
+}
+
+export async function validateGithubPagesOutput(
+  outputDir: string,
+  hasCustomDomain: boolean,
+): Promise<void> {
+  const requiredFiles = PUBLIC_ROUTES.map((route) =>
+    route === "/" ? "index.html" : `${route.slice(1)}/index.html`,
+  );
+  requiredFiles.push("404.html", ".nojekyll");
+  if (hasCustomDomain) requiredFiles.push("CNAME");
+
+  for (const file of requiredFiles) {
+    try {
+      await readFile(path.join(outputDir, file));
+    } catch {
+      throw new Error(`Missing GitHub Pages output file: ${path.join(outputDir, file)}`);
+    }
+  }
+}
+
+export async function prepareGithubPages(
+  options: PrepareOptions,
+): Promise<{ assets: number; routes: number }> {
   const basePath = normalizeBasePath(options.basePath);
   const outputDir = path.resolve(options.outputDir);
 
   for (const route of PUBLIC_ROUTES) {
-    const htmlPath = path.join(outputDir, route === "/" ? "index.html" : `${route.slice(1)}/index.html`);
+    const htmlPath = path.join(
+      outputDir,
+      route === "/" ? "index.html" : `${route.slice(1)}/index.html`,
+    );
     try {
       await readFile(htmlPath, "utf8");
     } catch {
@@ -200,19 +252,27 @@ export async function prepareGithubPages(options: PrepareOptions): Promise<{ ass
   }
 
   await rewriteAssetReferences(outputDir, basePath);
-  const assets = await downloadAssets(options.projectRoot, outputDir, options.assetOrigin, options.fetchImpl);
+  const assets = await downloadAssets(
+    options.projectRoot,
+    outputDir,
+    options.assetOrigin,
+    options.fetchImpl,
+  );
+  const hasCustomDomain = await copyCustomDomain(options.projectRoot, outputDir);
 
   // GitHub Pages serves this file for unknown URLs. The router then restores
   // client-side navigation instead of showing GitHub's default 404 page.
   await copyFile(path.join(outputDir, "index.html"), path.join(outputDir, "404.html"));
   await writeFile(path.join(outputDir, ".nojekyll"), "");
+  await validateGithubPagesOutput(outputDir, hasCustomDomain);
 
   return { assets, routes: PUBLIC_ROUTES.length };
 }
 
 async function main(): Promise<void> {
   const projectRoot = process.cwd();
-  const outputDir = process.env["GITHUB_PAGES_OUTPUT"] || path.join(projectRoot, ".output", "public");
+  const outputDir =
+    process.env["GITHUB_PAGES_OUTPUT"] || path.join(projectRoot, ".output", "public");
   const basePath = process.env["BASE_PATH"] || "/";
   const serverPath = path.join(projectRoot, "dist", "server", "server.js");
   const serverModule = (await import(pathToFileURL(serverPath).href)) as { default: ServerEntry };

@@ -1,8 +1,8 @@
 # Requested updates
-- [x] Add a GitHub Actions workflow for automatic GitHub Pages deployment.
-- [x] Add a static GitHub Pages build with repository base-path support.
-- [ ] Copy the site's photos into the static deployment and add the SPA 404 fallback.
-- [ ] Test the deployment preparation and verify the existing Lovable app still builds.
+- [x] Harden the GitHub Actions workflow and preserve custom-domain base-path behavior.
+- [x] Add YAML workflow validation and deterministic dependency checks.
+- [x] Copy and validate CNAME, static pages and SPA fallback in the deployment script.
+- [x] Run deployment tests and verify the Lovable preview still builds.
 
 # Completed earlier
 - [x] Add UMB’s recommendation at the end of Folks.

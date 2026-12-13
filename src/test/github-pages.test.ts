@@ -15,6 +15,8 @@ async function fixture(basePath: string) {
   const outputDir = path.join(root, "public");
   const assetsDir = path.join(root, "src", "assets");
   await mkdir(assetsDir, { recursive: true });
+  await mkdir(path.join(root, "public"), { recursive: true });
+  await writeFile(path.join(root, "public", "CNAME"), "kidbuttons.rotation.city\n");
 
   for (const route of PUBLIC_ROUTES) {
     const directory = route === "/" ? outputDir : path.join(outputDir, route.slice(1));
@@ -61,9 +63,9 @@ describe("GitHub Pages preparation", () => {
 
     expect(fallback).toBe(index);
     expect(index).toContain('src="/kid-buttons/__l5e/assets-v1/photo-id/photo.jpg"');
-    expect([...(await readFile(path.join(outputDir, "__l5e/assets-v1/photo-id/photo.jpg")))]).toEqual(
-      [1, 2, 3],
-    );
+    expect([
+      ...(await readFile(path.join(outputDir, "__l5e/assets-v1/photo-id/photo.jpg"))),
+    ]).toEqual([1, 2, 3]);
     expect(await readFile(path.join(outputDir, ".nojekyll"), "utf8")).toBe("");
   });
 
@@ -71,6 +73,13 @@ describe("GitHub Pages preparation", () => {
     const { outputDir } = await fixture("/");
     const index = await readFile(path.join(outputDir, "index.html"), "utf8");
     expect(index).toContain('src="/__l5e/assets-v1/photo-id/photo.jpg"');
+  });
+
+  it("copies the custom domain from public/CNAME into the deployment", async () => {
+    const { outputDir } = await fixture("/");
+    expect(await readFile(path.join(outputDir, "CNAME"), "utf8")).toBe(
+      "kidbuttons.rotation.city\n",
+    );
   });
 
   it("accepts a repository name and rejects path traversal in the base path", () => {
