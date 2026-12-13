@@ -1,8 +1,8 @@
 # Requested updates
-- [x] Harden the GitHub Actions workflow and preserve custom-domain base-path behavior.
-- [x] Add YAML workflow validation and deterministic dependency checks.
-- [x] Copy and validate CNAME, static pages and SPA fallback in the deployment script.
-- [x] Run deployment tests and verify the Lovable preview still builds.
+- [ ] Add standalone YAML validation for every GitHub Actions workflow.
+- [ ] Add an explicit non-empty output, index.html and conditional CNAME check before artifact upload.
+- [ ] Record durable deployment-file and dependency-lock safeguards.
+- [ ] Verify recent main-branch content, run all checks and commit the completed safeguards.
 
 # Completed earlier
 - [x] Add UMB’s recommendation at the end of Folks.
